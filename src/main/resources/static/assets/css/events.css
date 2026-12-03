@@ -369,7 +369,9 @@ a {
     }
 
     .nav-buttons {
-        display: none;
+        width: 100%;
+        justify-content: center;
+        padding-top: 12px;
     }
 
     .events-hero {
@@ -483,8 +485,117 @@ a {
     margin: 0;
 }
 
-.event-detail-info .detail-item:first-child {
+.event-detail-info .detail-item:first-child,
+.detail-item-full {
     grid-column: 1 / -1;
+}
+
+.event-detail-hero {
+    margin-bottom: 26px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #EDE5FF;
+    background: #F7F3FF;
+}
+
+.event-detail-banner {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.event-detail-badges {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.event-highlights-list {
+    margin: 8px 0 0 18px;
+    color: #777383;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+.event-gallery-section {
+    padding-top: 28px;
+    border-top: 1px solid #EDE5FF;
+    margin-bottom: 28px;
+}
+
+.event-gallery-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.event-gallery-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #24212B;
+}
+
+.event-gallery-header span {
+    font-size: 13px;
+    color: #777383;
+}
+
+.event-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.gallery-thumb {
+    border: 2px solid #EAE2F7;
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.gallery-thumb:hover {
+    transform: translateY(-3px);
+    border-color: #C4B2F3;
+}
+
+.gallery-thumb.active {
+    border-color: #8065BD;
+    box-shadow: 0 0 0 3px rgba(196, 178, 243, 0.35);
+}
+
+.gallery-thumb img {
+    display: block;
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.gallery-caption {
+    display: block;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #51416F;
+}
+
+.event-detail-actions {
+    padding-top: 10px;
+}
+
+.not-found-text {
+    color: #777383;
+    margin: 12px 0 20px;
 }
 
 @media (max-width: 650px) {
@@ -497,6 +608,10 @@ a {
         padding: 25px 20px;
     }
 
+    .event-detail-banner {
+        height: 210px;
+    }
+
     .event-detail-heading h1 {
         font-size: 29px;
     }
@@ -506,7 +621,12 @@ a {
         gap: 20px;
     }
 
-    .event-detail-info .detail-item:first-child {
+    .event-detail-info .detail-item:first-child,
+    .detail-item-full {
         grid-column: auto;
+    }
+
+    .event-gallery-grid {
+        grid-template-columns: 1fr;
     }
 }

@@ -55,12 +55,21 @@ async function loadEvents() {
 
         const events = await response.json();
 
+        if (!Array.isArray(events) || events.length === 0) {
+            filterEvents("all events");
+            return;
+        }
+
         displayEvents(events);
 
     } catch (error) {
         console.error("Error:", error);
-        eventGrid.innerHTML =
-            "<p>Unable to load events. Please try again.</p>";
+        if (document.querySelectorAll(".event-card").length === 0) {
+            eventGrid.innerHTML =
+                "<p>Unable to load events. Please try again.</p>";
+        } else {
+            filterEvents("all events");
+        }
     }
 }
 

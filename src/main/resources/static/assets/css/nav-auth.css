@@ -1,0 +1,124 @@
+/* ==============================
+   EVENTHIVE - NAVBAR AUTH STATE
+================================ */
+
+.nav-user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 13px 6px 7px;
+    background: var(--lavender-light);
+    border: 1px solid var(--lavender-primary);
+    border-radius: 999px;
+    transition: 0.2s;
+}
+
+a.nav-user-pill:hover {
+    background: var(--lavender);
+    border-color: var(--lavender-dark);
+}
+
+.nav-user-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--lavender-dark);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nav-user-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-user-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nav-user-role {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--purple-dark);
+    background: white;
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+
+.logout-btn {
+    padding: 9px 16px;
+    border-radius: 9px;
+    border: 1px solid var(--lavender-primary);
+    background: white;
+    color: var(--purple-dark);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.logout-btn:hover {
+    background: var(--lavender-light);
+    border-color: var(--lavender-dark);
+    color: var(--text-dark);
+}
+
+.nav-dashboard-btn {
+    padding: 9px 16px;
+    border-radius: 9px;
+    background: var(--lavender-dark);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.25s;
+}
+
+.nav-dashboard-btn:hover {
+    background: var(--purple-dark);
+}
+
+.hero-dashboard-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 22px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: var(--lavender-dark);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(128, 101, 189, 0.22);
+    transition: 0.25s;
+}
+
+.hero-dashboard-back-link:hover {
+    background: var(--purple-dark);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 650px) {
+    .nav-buttons {
+        flex-wrap: wrap;
+    }
+
+    .nav-user-name {
+        max-width: 120px;
+    }
+}

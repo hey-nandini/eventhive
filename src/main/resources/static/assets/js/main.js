@@ -1,10 +1,59 @@
-// EventHive Mobile Navigation & Navbar Auth State
+// EventHive Mobile Navigation, Navbar Auth State & Theme Toggle
 
 const EVENTHIVE_USER_KEY = "eventhiveUser";
+const EVENTHIVE_THEME_KEY = "eventhiveTheme";
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 const navButtons = document.querySelector(".nav-buttons");
+
+function getStoredTheme() {
+    try {
+        return localStorage.getItem(EVENTHIVE_THEME_KEY) === "dark" ? "dark" : "light";
+    } catch {
+        return "light";
+    }
+}
+
+function applyTheme(theme) {
+    const isDark = theme === "dark";
+    if (isDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+    } else {
+        document.documentElement.removeAttribute("data-theme");
+    }
+    const toggleBtn = document.getElementById("themeToggleBtn");
+    if (toggleBtn) {
+        toggleBtn.innerHTML = isDark
+            ? '<span class="theme-icon" aria-hidden="true">☀️</span><span>Light</span>'
+            : '<span class="theme-icon" aria-hidden="true">🌙</span><span>Dark</span>';
+        toggleBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+        toggleBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+    }
+}
+
+function createThemeToggleButton() {
+    const isDark = getStoredTheme() === "dark";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "themeToggleBtn";
+    btn.className = "theme-toggle-btn";
+    btn.innerHTML = isDark
+        ? '<span class="theme-icon" aria-hidden="true">☀️</span><span>Light</span>'
+        : '<span class="theme-icon" aria-hidden="true">🌙</span><span>Dark</span>';
+    btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    btn.setAttribute("aria-pressed", isDark ? "true" : "false");
+
+    btn.addEventListener("click", function () {
+        const nextTheme = getStoredTheme() === "dark" ? "light" : "dark";
+        localStorage.setItem(EVENTHIVE_THEME_KEY, nextTheme);
+        applyTheme(nextTheme);
+    });
+
+    return btn;
+}
+
+applyTheme(getStoredTheme());
 
 if (menuToggle && navLinks && navButtons) {
     menuToggle.addEventListener("click", function () {
@@ -52,7 +101,7 @@ function renderLoggedOutButtons(container) {
         signupLink.classList.add("active");
     }
 
-    container.append(loginLink, signupLink);
+    container.append(loginLink, signupLink, createThemeToggleButton());
 }
 
 function renderLoggedInButtons(container, user) {
@@ -129,9 +178,9 @@ function renderLoggedInButtons(container, user) {
         dashBtn.href = dashboardHref;
         dashBtn.className = "nav-dashboard-btn";
         dashBtn.textContent = dashboardLabel;
-        container.append(dashBtn, pill, logoutButton);
+        container.append(dashBtn, pill, logoutButton, createThemeToggleButton());
     } else {
-        container.append(pill, logoutButton);
+        container.append(pill, logoutButton, createThemeToggleButton());
     }
 }
 
@@ -171,6 +220,8 @@ window.addEventListener("eventhive:auth-changed", updateNavbarAuth);
 window.addEventListener("storage", function (event) {
     if (event.key === EVENTHIVE_USER_KEY) {
         updateNavbarAuth();
+    } else if (event.key === EVENTHIVE_THEME_KEY) {
+        applyTheme(getStoredTheme());
     }
 });
 

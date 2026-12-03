@@ -73,6 +73,22 @@ async function loadEvents() {
     }
 }
 
+function resolveEventCardImage(event) {
+    const name = (event.eventName || "").toLowerCase();
+    if (name.includes("workshop")) return "/assets/images/workshop/work%20(1).jpeg";
+    if (name.includes("hackathon")) return "/assets/images/hackathon/hackathon%201.jpeg";
+    if (name.includes("christmas")) return "/assets/images/christmas/christmas%20(1).jpeg";
+    if (name.includes("janmasht")) return "/assets/images/janmashtmi/jan%201.jpeg";
+    if (name.includes("farewell")) return "/assets/images/farewell/farewell%20(1).jpeg";
+    if (name.includes("deepotsav")) return "/assets/images/carousel/deepotsav%201.jpeg";
+    if (name.includes("teacher")) return "/assets/images/teacher/teacher%201.jpeg";
+
+    if (event.imageUrl && !event.imageUrl.endsWith(".svg")) {
+        return event.imageUrl;
+    }
+    return null;
+}
+
 // Display events on the webpage
 function displayEvents(events) {
 
@@ -85,7 +101,7 @@ function displayEvents(events) {
 
     events.forEach(event => {
 
-        const category = event.category.toLowerCase();
+        const category = (event.category || "").toLowerCase();
 
         let emoji = "🎉";
         let imageClass = "farewell";
@@ -111,13 +127,18 @@ function displayEvents(events) {
             }
         );
 
+        const cardImageUrl = resolveEventCardImage(event);
+        const mediaContent = cardImageUrl
+            ? `<img src="${cardImageUrl}" alt="${event.eventName}">`
+            : `<span class="event-emoji">${emoji}</span>`;
+
         const card = document.createElement("article");
         card.className = "event-card";
         card.dataset.status = event.status.toLowerCase();
 
         card.innerHTML = `
             <div class="event-image ${imageClass}">
-                <span class="event-emoji">${emoji}</span>
+                ${mediaContent}
             </div>
 
             <div class="event-details">

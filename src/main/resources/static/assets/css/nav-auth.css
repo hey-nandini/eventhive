@@ -39,17 +39,17 @@ a.nav-user-pill:hover {
 }
 
 .nav-user-name {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--text-dark);
-    max-width: 150px;
+    max-width: 165px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .nav-user-role {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.6px;
     text-transform: uppercase;
@@ -67,7 +67,7 @@ a.nav-user-pill:hover {
     background: white;
     color: var(--purple-dark);
     font-family: inherit;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
     transition: 0.25s;
@@ -84,7 +84,7 @@ a.nav-user-pill:hover {
     border-radius: 9px;
     background: var(--lavender-dark);
     color: white;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     transition: 0.25s;
 }

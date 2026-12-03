@@ -4,6 +4,24 @@ const eventSlug = params.get("slug");
 
 const detailContainer = document.getElementById("event-detail-content");
 
+function buildPhotoGallery(folder, prefix, count, altLabel, wrapParens = false) {
+    return Array.from({ length: count }, (_, idx) => {
+        const num = idx + 1;
+        const suffix = wrapParens ? `(${num})` : `${num}`;
+        return {
+            src: `/assets/images/${folder}/${prefix}%20${suffix}.jpeg`,
+            alt: `${altLabel} photo ${num}`
+        };
+    });
+}
+
+const CHRISTMAS_GALLERY = buildPhotoGallery("christmas", "christmas", 6, "Christmas Celebration", true);
+const DEEPOTSAV_GALLERY = buildPhotoGallery("carousel", "deepotsav", 6, "Deepotsav celebration");
+const HACKATHON_GALLERY = buildPhotoGallery("hackathon", "hackathon", 5, "Hackathon");
+const JANMASHTAMI_GALLERY = buildPhotoGallery("janmashtmi", "jan", 6, "Janmashtami Celebration");
+const TEACHERS_DAY_GALLERY = buildPhotoGallery("teacher", "teacher", 6, "Teachers' Day");
+const WORKSHOP_GALLERY = buildPhotoGallery("workshop", "work", 6, "Winter AI & Web Workshop", true);
+
 const STATIC_EVENTS = {
     farewell: {
         eventName: "Farewell Party",
@@ -54,24 +72,8 @@ const STATIC_EVENTS = {
             "Secret Santa gift exchange corner",
             "Winter treats, cocoa stalls, and acoustic jam"
         ],
-        bannerImage: "/assets/images/events/christmas-banner.svg",
-        gallery: [
-            {
-                src: "/assets/images/events/christmas-banner.svg",
-                caption: "Festive Banner Preview",
-                alt: "Christmas Celebration banner"
-            },
-            {
-                src: "/assets/images/events/gallery-community.svg",
-                caption: "Courtyard Gathering",
-                alt: "Campus community gathering placeholder"
-            },
-            {
-                src: "/assets/images/events/gallery-moments.svg",
-                caption: "Carols & Secret Santa",
-                alt: "Festive moments placeholder"
-            }
-        ]
+        bannerImage: CHRISTMAS_GALLERY[0].src,
+        gallery: CHRISTMAS_GALLERY
     },
     deepotsav: {
         eventName: "Deepotsav",
@@ -88,24 +90,8 @@ const STATIC_EVENTS = {
             "Inter-departmental rangoli showcase",
             "Classical music and folk dance performances"
         ],
-        bannerImage: "/assets/images/events/deepotsav-banner.svg",
-        gallery: [
-            {
-                src: "/assets/images/events/deepotsav-banner.svg",
-                caption: "Deepotsav Poster",
-                alt: "Deepotsav banner"
-            },
-            {
-                src: "/assets/images/events/gallery-stage.svg",
-                caption: "Cultural Performance Stage",
-                alt: "Cultural stage placeholder"
-            },
-            {
-                src: "/assets/images/events/gallery-moments.svg",
-                caption: "Diya Lighting & Rangoli",
-                alt: "Deepotsav moments placeholder"
-            }
-        ]
+        bannerImage: DEEPOTSAV_GALLERY[0].src,
+        gallery: DEEPOTSAV_GALLERY
     },
     hackathon: {
         eventName: "Hackathon 2K26",
@@ -122,24 +108,8 @@ const STATIC_EVENTS = {
             "Tracks across AI, Web, Sustainability, and Campus Tech",
             "Live jury demo pitches and winner showcase"
         ],
-        bannerImage: "/assets/images/events/hackathon-banner.svg",
-        gallery: [
-            {
-                src: "/assets/images/events/hackathon-banner.svg",
-                caption: "Hackathon Theme Banner",
-                alt: "Hackathon 2K26 banner"
-            },
-            {
-                src: "/assets/images/events/gallery-community.svg",
-                caption: "Team Collaboration Zones",
-                alt: "Team collaboration placeholder"
-            },
-            {
-                src: "/assets/images/events/gallery-stage.svg",
-                caption: "Final Demo Pitch Stage",
-                alt: "Demo pitch stage placeholder"
-            }
-        ]
+        bannerImage: HACKATHON_GALLERY[0].src,
+        gallery: HACKATHON_GALLERY
     },
     janmashtami: {
         eventName: "Janmashtami Celebration",
@@ -156,24 +126,8 @@ const STATIC_EVENTS = {
             "Classical flute recital and thematic dance drama",
             "Festive prasad and community gathering"
         ],
-        bannerImage: "/assets/images/events/janmashtami-banner.svg",
-        gallery: [
-            {
-                src: "/assets/images/events/janmashtami-banner.svg",
-                caption: "Celebration Poster",
-                alt: "Janmashtami Celebration banner"
-            },
-            {
-                src: "/assets/images/events/gallery-stage.svg",
-                caption: "Amphitheatre Stage",
-                alt: "Amphitheatre stage placeholder"
-            },
-            {
-                src: "/assets/images/events/gallery-community.svg",
-                caption: "Community Festivities",
-                alt: "Campus festivities placeholder"
-            }
-        ]
+        bannerImage: JANMASHTAMI_GALLERY[0].src,
+        gallery: JANMASHTAMI_GALLERY
     },
     "teachers-day": {
         eventName: "Teachers' Day",
@@ -190,24 +144,8 @@ const STATIC_EVENTS = {
             "Fun faculty games and interactive trivia",
             "Musical tribute and appreciation keepsakes"
         ],
-        bannerImage: "/assets/images/events/teachers-day-banner.svg",
-        gallery: [
-            {
-                src: "/assets/images/events/teachers-day-banner.svg",
-                caption: "Teachers' Day Poster",
-                alt: "Teachers' Day banner"
-            },
-            {
-                src: "/assets/images/events/gallery-community.svg",
-                caption: "Faculty & Student Gathering",
-                alt: "Faculty and student gathering placeholder"
-            },
-            {
-                src: "/assets/images/events/gallery-moments.svg",
-                caption: "Appreciation Moments",
-                alt: "Appreciation moments placeholder"
-            }
-        ]
+        bannerImage: TEACHERS_DAY_GALLERY[0].src,
+        gallery: TEACHERS_DAY_GALLERY
     }
 };
 
@@ -217,7 +155,26 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
-function getFallbackImagesForCategory(category) {
+function getCustomEventGallery(eventName) {
+    const lower = (eventName || "").toLowerCase();
+    if (lower.includes("christmas")) return CHRISTMAS_GALLERY;
+    if (lower.includes("deepotsav")) return DEEPOTSAV_GALLERY;
+    if (lower.includes("hackathon")) return HACKATHON_GALLERY;
+    if (lower.includes("janmasht")) return JANMASHTAMI_GALLERY;
+    if (lower.includes("teacher")) return TEACHERS_DAY_GALLERY;
+    if (lower.includes("workshop")) return WORKSHOP_GALLERY;
+    return null;
+}
+
+function getFallbackImagesForCategory(category, eventName) {
+    const customGallery = getCustomEventGallery(eventName);
+    if (customGallery) {
+        return {
+            bannerImage: customGallery[0].src,
+            gallery: customGallery
+        };
+    }
+
     const normalized = (category || "").toLowerCase();
     let banner = "/assets/images/events/farewell-banner.svg";
 
@@ -273,7 +230,7 @@ function renderEventDetails(eventData) {
             <section class="event-gallery-section" aria-label="Event placeholder images">
                 <div class="event-gallery-header">
                     <h2>Event Preview Gallery</h2>
-                    <span>Click any placeholder image to preview</span>
+                    <span>Click any image to preview</span>
                 </div>
                 <div class="event-gallery-grid">
                     ${galleryItems
@@ -284,9 +241,9 @@ function renderEventDetails(eventData) {
                             class="gallery-thumb ${index === 0 ? "active" : ""}"
                             data-preview-src="${escapeHtml(img.src)}"
                             data-preview-alt="${escapeHtml(img.alt || eventData.eventName)}"
+                            aria-label="${escapeHtml(img.alt || eventData.eventName)}"
                         >
                             <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt || eventData.eventName)}">
-                            <span class="gallery-caption">${escapeHtml(img.caption || `Preview ${index + 1}`)}</span>
                         </button>
                     `
                         )
@@ -425,7 +382,8 @@ async function loadEventDetails() {
                 minute: "2-digit"
             });
 
-        const fallback = getFallbackImagesForCategory(event.category);
+        const hasCustomGallery = Boolean(getCustomEventGallery(event.eventName));
+        const fallback = getFallbackImagesForCategory(event.category, event.eventName);
 
         renderEventDetails({
             eventName: event.eventName || "Campus Event",
@@ -440,7 +398,7 @@ async function loadEventDetails() {
             venue: event.venue || "Campus Venue",
             organizerName: event.organizerName || "EventHive Team",
             highlights: [],
-            bannerImage: event.imageUrl || fallback.bannerImage,
+            bannerImage: hasCustomGallery ? fallback.bannerImage : (event.imageUrl || fallback.bannerImage),
             gallery: fallback.gallery
         });
     } catch (error) {

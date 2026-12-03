@@ -49,7 +49,7 @@
 .org-subtitle {
     margin-top: 10px;
     color: var(--text-muted);
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.7;
 }
 
@@ -257,15 +257,15 @@
 .org-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
+    font-size: 14px;
 }
 
 .org-table th {
     text-align: left;
-    padding: 11px 12px;
+    padding: 12px 12px;
     border-bottom: 1px solid var(--border);
     color: var(--purple-dark);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.6px;
     text-transform: uppercase;
@@ -288,7 +288,7 @@
 }
 
 .cell-sub {
-    font-size: 12px;
+    font-size: 13px;
     color: var(--text-muted);
     margin-top: 2px;
 }
@@ -444,7 +444,7 @@
 }
 
 .form-row label {
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 700;
     color: var(--purple-dark);
 }
@@ -457,7 +457,7 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-dark);
     background: var(--white);
 }
@@ -522,7 +522,7 @@
 }
 
 .perf-desc {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--text-muted);
     line-height: 1.6;
 }
@@ -531,7 +531,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--purple-dark);
     font-weight: 600;
 }

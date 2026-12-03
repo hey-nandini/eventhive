@@ -196,7 +196,7 @@
     margin-top: 10px;
     margin-bottom: 26px;
     color: var(--text-muted);
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.7;
 }
 
@@ -295,7 +295,7 @@
 
 .form-group label,
 .form-group-label {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--purple-dark);
 }
@@ -308,14 +308,14 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     font-family: inherit;
-    font-size: 14px;
+    font-size: 15px;
     color: var(--text-dark);
     background: var(--white);
     transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
 }
 
 .form-group input::placeholder {
-    color: #A49EB0;
+    color: #7D768E;
 }
 
 .form-group input[type="text"]:focus,
@@ -451,7 +451,7 @@
     flex-direction: column;
     gap: 10px;
     text-align: center;
-    font-size: 13px;
+    font-size: 15px;
     color: var(--text-muted);
 }
 
